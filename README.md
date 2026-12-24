@@ -1,5 +1,7 @@
 # Trouble Chick assurance cards
 
+**[Open the live demo](https://cigdemavci.github.io/trouble-chick-assurance-cards/)**
+
 Fifteen illustrated study cards in English about software and AI assurance, starring Trouble Chick (Belalı Civciv). Key words have Turkish meanings.
 
 - `index.html`: interactive cards. Open it in a browser. Ticks are saved only in that browser.
