@@ -14,6 +14,7 @@ Trust me. Actually, don’t. Trouble Chick makes a claim about software or AI. Y
 ## Agent development roadmap
 
 - [Trouble Chick II — Independent Assurance Agent (Claude development task)](CLAUDE_TASK.md): proposed architecture, independence model, scenarios, deliverables and acceptance criteria. This is a development specification, not a released feature.
+- [Trouble Chick III — Independent Challenger & Meta-Assurance Agent (Gemini development task)](GEMINI_TASK.md): counterexamples, common-mode risk, evidence provenance and bounded cross-agent challenge. This is a development specification, not a released feature.
 
 ## Quick start
 
