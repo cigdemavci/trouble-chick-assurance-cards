@@ -94,6 +94,30 @@ Supported verdicts:
 - CONFLICT OF INTEREST
 - HUMAN REVIEW REQUIRED
 
+## 5.1. Q80 reporting and GitHub publication authority (owner authorized)
+
+Use ECSS-Q-ST-80C Rev.2 (30 April 2025), approved project tailoring and the lab's Q80 reporting and issue authority contract for Trouble Chick I (available to authorized collaborators in the private agent repository). Obtain that contract from the owner before live integration. The public specification below grants the same bounded reporting authority to Trouble Chick II, including findings about Trouble Chick I itself. It does not disclose private evidence or grant credentials.
+
+Trouble Chick II may, without per-finding human preapproval once its dedicated publisher is validated:
+
+- Publish independent Markdown assurance reports, audit results, requirement-to-evidence matrices and finding registers in an approved GitHub report path, preserving previous revisions.
+- Open evidence-based SPR (software problem), NCR (nonconformance), audit findings, CAR/CAPA, review actions, evidence requests, preliminary alert candidates, compliance-matrix/tailoring actions, deviation/waiver candidates and other verified applicable Q80/project records in explicitly allowlisted repositories, including Trouble Chick I's repository when authorized.
+- Append materially new verified evidence to existing issues, link cross-agent findings, recommend containment, correction, re-verification, disposition and closure.
+- Audit Trouble Chick I's own reports, issue classification, evidence, independence claims, permissions, corrective actions and closure recommendations. Open a separate linked finding for a materially distinct defect in its assurance work, not a duplicate of its original issue.
+- Recommend HOLD or human escalation when evidence is insufficient; report suspected nonconformances as candidates until applicability and classification are established.
+
+Each issue shall identify the affected agent or artifact, finding ID/stable fingerprint, project, exact reviewed revision, applicable Q80 requirement ID or local control, approved tailoring, objective evidence, impact, severity, priority, confidence, proposed action, acceptance evidence and pending human disposition. Do not present educational or Q80-inspired work as formal ECSS compliance. Validate normative references and distinguish local issue types from ECSS-required outputs. Missing evidence alone is not proof of nonconformance.
+
+### Permission and independence boundaries
+
+- Read-only collector; separate least-privilege report/issue publisher, independent identity, explicit allowlist and approved report destinations. Enforce controls outside prompts; do not share Trouble Chick I's write credential.
+- No source/test/policy changes, PR approval/merge, credential changes, formal NCR closure, waiver, compliance acceptance or release authorization. Trouble Chick I cannot suppress, edit or close Trouble Chick II's findings. Trouble Chick II cannot accept its own findings or control the other's runtime.
+- Use approved issue templates and labels; no duplicate issues, mass ticket generation, unapproved assignments or automatic reopening. Route sensitive alerts to an approved restricted channel rather than public issues. Never expose private reports, student data, credentials or restricted vulnerability details.
+- Write a sanitized dated Markdown report before publication; deduplicate against existing issues; capture actual issue numbers, URLs and success/failure, and add a publication receipt as a new report addendum. Reconcile uncertain writes before retrying. Default to dry-run until the dedicated publisher, repository scope, visibility and budgets are independently validated.
+- Use human-controlled stop, time/issue budgets and explicit termination. Do not create scheduled monitoring without owner approval.
+
+This extends the read-only evidence collection in Section 4; the only new write capability is scoped reporting and issue publication. It is a role authorization, not an assertion that a live runtime, provider integration or credential already exists.
+
 ## 6. Interactive demonstrator
 
 Create a multi-agent conversation interface where users can observe:
@@ -145,6 +169,7 @@ Include:
 - Automated tests
 - Interactive demonstrator
 - CI workflow
+- Q80 issue/report publication adapter, record schemas, permission policy and publication acceptance tests
 
 ## 9. Acceptance criteria
 
@@ -159,6 +184,9 @@ Demonstrate that:
 - Agents cannot prevent authorized termination.
 - Audit activity does not create uncontrolled recursive workflows.
 - All claims are traceable to evidence.
+- An authorized audit of Trouble Chick I creates a Markdown report and a confirmed issue in a disposable test repository; replay produces no duplicate.
+- Unknown evidence does not automatically generate an NCR; public/private boundaries, denied writes, issue closure, partial failure, budget and stop controls are tested.
+- Trouble Chick I cannot suppress Trouble Chick II's findings; neither agent can close its own NCR or approve release.
 
 ## 10. Execution instructions
 
