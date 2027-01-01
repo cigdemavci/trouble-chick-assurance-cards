@@ -99,6 +99,33 @@ const answers = {
     assert.match(await page.innerText('#progress'),/^15 \/ 15/);
     await click('[data-mode="play"]');assert.match(await page.innerText('#progress'),/^0 \/ 15/);
     console.log('Passed: 15 independent labs, 2 languages, 3 widths, replay, separate scores.');
+    await page.setViewportSize({width:390,height:844});
+    await click('#portfolio');assert.equal(await page.locator('#defend').count(),0);await click('#close');
+    for(const key of ['gates','lock','moon']){
+      await page.evaluate(key=>navigate(key,'play'),key);
+      await click('[data-choice='+answers[key]+']');
+    }
+    await click('#portfolio');
+    await page.locator('details.record summary').first().click();
+    await page.locator('[data-note=gates]').fill('My note </textarea><img src=x>');
+    await click('#defend');
+    const correctLabels=await page.evaluate(()=>[CASES.lock[lang][1],CASES.gates[lang][1],gaps.moon[lang==='tr'?1:0][0],
+      lang==='en'?'The exercise met its stated criterion.':'Alıştırma belirtilen ölçütü sağladı.']);
+    for(const label of correctLabels){
+      const index=await page.locator('.roundOptions button').evaluateAll((els,label)=>els.findIndex(el=>el.textContent===label),label);
+      assert.ok(index>=0);
+      await page.locator('.roundOptions button').nth((index+1)%3).click();
+      assert.equal(await page.locator('#advanceReview').count(),0);
+      await page.locator('.roundOptions button').nth(index).click();await click('#advanceReview');
+    }
+    await click('#openCollection');
+    assert.equal(await page.locator('.record img').count(),0);
+    const [json]=await Promise.all([page.waitForEvent('download'),click('#exportPortfolio')]);
+    const data=JSON.parse(fs.readFileSync(await json.path(),'utf8'));
+    assert.equal(data.review.passed,true);assert.equal(data.review.errors,4);
+    assert.equal(data.missions[0].note,'My note </textarea><img src=x>');
+    await click('#close');await page.reload();assert.equal(await page.evaluate(()=>reviewed()),true);
+    console.log('Passed: evidence unlock, Reviewer 2, rejection, text safety, notes and JSON.');
     await click('#move');await page.reload();assert.equal(await page.locator('.picture .go').count(),0);
     assert.deepEqual(errors,[]);
     console.log('Passed: bilingual cards × 4 widths, migration, progress, PNG, motion, keyboard, reset.');

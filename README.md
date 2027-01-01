@@ -6,6 +6,7 @@ Trust me. Actually, don’t. Trouble Chick makes a claim about software or AI. Y
 
 ## Versions
 
+- [v4.0.0](https://github.com/cigdemavci/trouble-chick-assurance-cards/tree/release/v4.0.0) adds a local **Portfolio**. Collect one correct verdict of each type and finish a lab to unlock Reviewer 2. Defend your evidence in four rounds. Your JSON export includes notes and is for personal use.
 - [v3.0.0](https://github.com/cigdemavci/trouble-chick-assurance-cards/tree/release/v3.0.0) adds [15 labs](https://cigdemavci.github.io/trouble-chick-assurance-cards/?card=moon&mode=lab&lang=en) with a separate progress counter. Test boundary conditions, simulate an interrupted command, change independent trial probabilities and connect evidence to claims. Each exercise uses local synthetic fixtures. Simulated times and mock signature checks are teaching examples.
 - [v2.0.0](https://github.com/cigdemavci/trouble-chick-assurance-cards/tree/release/v2.0.0) adds Quick play, bilingual Learn cards, a daily challenge, swipe navigation, share links and a 1080 × 1920 story image.
 

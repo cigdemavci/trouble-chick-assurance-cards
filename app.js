@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = '3.0.0';
+const VERSION = '4.0.0';
 const $ = id => document.getElementById(id);
 const escapeHTML = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const num = n => String(n).padStart(2,'0');
@@ -65,6 +65,7 @@ function render(){
   document.title=cardText(id)[0]+' · Trouble Chick';
   try{history.replaceState(null,'',cardURL())}catch{}
   $('tools').innerHTML=action('browse','grid',t('Missions','Görevler'))+
+    action('portfolio','folder',t('Portfolio','Portföy'))+
     action('move',prefs.still?'play':'pause',prefs.still?t('Play animations','Animasyonları başlat'):t('Pause animations','Animasyonları duraklat'),'square',true)+
     `<div id="lang">${['en','tr'].map(l=>`<button lang="${l}" aria-label="${l==='tr'?'Türkçe':'English'}" aria-pressed="${lang===l}" data-lang="${l}">${l.toUpperCase()}</button>`).join('')}</div>`;
   $('intro').innerHTML=`<div><div class="slogan">${t('Trust me. <em>Actually, don’t.</em>','Bana güven. <em>Ya da güvenme.</em>')}</div><p>${t('Trouble Chick is an AI engineer. Check the evidence behind each claim.','Belalı Civciv bir yapay zekâ mühendisi. Her iddiasını kanıtlarla karşılaştır.')}</p></div>`+
@@ -131,6 +132,7 @@ function decide(choice){
   progress[id]={...record,solved:correct(id)||ok, first:record.first||choice,attempts:(Number(record.attempts)||0)+1};
   save('tc.progress.v2',progress);lastChoice=choice;
   feedback(choice);drawProgress();
+  if(ok && canReview() && !reviewed()) $('result').insertAdjacentHTML('beforeend','<button class="gold" style="margin-top:10px" id="challenge">'+t('Face Reviewer 2','Hakem 2 ile yüzleş')+'</button>');
   if($('result').getBoundingClientRect().bottom>innerHeight)$('result').scrollIntoView({block:'nearest'});
 }
 function feedback(choice){
@@ -145,7 +147,7 @@ function feedback(choice){
   $('hint').hidden=true;
   $('result').innerHTML=`<div class="feedback ${ok?'':'retry'}"><strong>${ok?t('Correct verdict','Doğru karar'):t('Take another look','Bir daha incele')} · ${CASES[id].answer}</strong>
     <p>${escapeHTML(CASES[id][lang][2])}</p>
-    <div class="row">${ok?action('continue','arrow',done()===15?t('All missions','Tüm görevler'):t('Next unsolved','Sıradaki açık vaka'),'dark'):action('retry','back',t('Try again','Tekrar dene'))}<button data-mode="lab">${icon('lab')}${t('Try the lab','Deneye geç')}</button></div></div>`;
+    <div class="row">${ok?action('continue','arrow',done()===15?t('All missions','Tüm görevler'):t('Next unsolved','Sıradaki açık vaka'),'dark'):action('retry','back',t('Try again','Tekrar dene'))}<button id="openLab">${icon('lab')}${t('Try the lab','Deneye geç')}</button></div></div>`;
 }
 function learn(){
   const [, ,story,steps,proof]=cardText(id);
@@ -161,7 +163,8 @@ function learn(){
 function modal(title,body){
   $('modalHead').innerHTML=`<div class="modalTop"><h2 id="modalTitle">${title}</h2>${action('close','x',t('Close','Kapat'),'square',true)}</div>`;
   $('modalBody').innerHTML=body;
-  $('modal').showModal();$('modal').scrollTop=0;
+  if(!$('modal').open)$('modal').showModal();
+  $('modal').scrollTop=0;$('close').focus({preventScroll:true});
 }
 function browse(){
   modal(t('Choose a mission','Görev seç'),`<div class="deck">${ids.map((k,i)=>`<button data-card="${k}" class="${k===id?'current':''}" style="background:${C[i][7]}">
@@ -216,7 +219,7 @@ async function story(){
   download(blob,'Trouble-Chick-'+id+'-'+lang+'.png');
 }
 const commands={
-  browse,share,close:()=>$('modal').close(),
+  browse,share,portfolio,challenge:portfolio,openLab:()=>navigate(id,"lab"),openCollection:portfolio,close:()=>$('modal').close(),
   prev:()=>go(-1),next:()=>go(1),retry:()=>navigate(id),
   continue:()=>{
     if(done()===15)return browse();
@@ -229,7 +232,7 @@ const commands={
     catch{$('link').select();$('shareStatus').textContent=t('Copy the selected URL.','Seçili bağlantıyı kopyala.')}
   },
   story:async()=>{try{await story()}catch{$('shareStatus').textContent=t('Image export failed. Copy the link instead.','Görsel oluşturulamadı. Bağlantıyı kopyalayabilirsin.')}},
-  reset:()=>modal(t('Reset progress?','İlerleme sıfırlansın mı?'),`<p>${t('This permanently clears all your mission results and practice ticks in this browser.','Bu tarayıcıdaki görev sonuçları ve uygulama işaretleri kalıcı olarak silinecek.')}</p>
+  reset:()=>modal(t('Reset progress?','İlerleme sıfırlansın mı?'),`<p>${t('This permanently clears all your mission results and practice ticks, including portfolio notes and review results.','Bu tarayıcıdaki görev sonuçları, uygulama işaretleri, portföy notları ve hakem değerlendirmeleri kalıcı olarak silinecek.')}</p>
     <div class="row"><button id="cancel">${t('Cancel','Vazgeç')}</button><button id="confirmReset" class="fail">${t('Clear data','Verileri sil')}</button></div>`),
   cancel:()=>$('modal').close(),
   confirmReset:()=>{progress={};ticks={};save('tc.progress.v2',progress);save('chick',ticks);$('modal').close();navigate('gates','play')}
@@ -240,7 +243,7 @@ document.addEventListener('click',event=>{
   const d=b.dataset;
   if(d.lang){lang=d.lang;prefs.lang=lang;save('tc.preferences',prefs);render();document.querySelector('[data-lang='+lang+']').focus({preventScroll:true})}
   else if(d.mode){if(d.mode!==mode){navigate(id,d.mode);document.querySelector('[data-mode='+mode+']').focus({preventScroll:true})}}
-  else if(d.card){$('modal').close();navigate(d.card)}
+  else if(d.card){$('modal').close();navigate(d.card,d.open||mode)}
   else if(d.choice)decide(d.choice);
   else if(Object.hasOwn(commands,b.id))commands[b.id]();
 });
