@@ -1,0 +1,73 @@
+.teacher {
+  display: grid;
+  gap: 18px;
+  color: #21182b;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  text-align: left;
+  width: 100%;
+  max-width: 1050px;
+  margin-inline: auto;
+}
+.teacher :is(.tc-intake,.tc-results,details) {
+  background: #fff;
+  border: 2px solid #21182b;
+  border-radius: 16px;
+  padding: clamp(12px, 2vw, 22px);
+}
+.teacher :is(.tc-intake,.tc-results) { display: grid; gap: 14px; }
+.teacher .tc-intake { background: #fff5c4; }
+.teacher :is(h3,p,dl,dd) { margin: 0; }
+.teacher h3 { font-size: clamp(1.2rem, 3vw, 1.5rem); font-weight: 900; }
+.teacher .tc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.teacher .tc-actions h3 { margin-right: auto; }
+.teacher button {
+  min-height: 44px;
+  padding: 8px 14px;
+  background: #fff;
+  color: #21182b;
+  border: 2px solid #21182b;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.teacher .tc-actions button:first-child,.teacher .tc-results button { background: #ffda32; }
+.teacher button:disabled { opacity: .58; cursor: default; }
+.teacher .tc-actions button:hover:enabled { background: #ff92bb; }
+.teacher .tc-status:empty { display: none; }
+.teacher .tc-status { font-weight: 600; }
+.teacher :is(details p,ol) { margin: 12px 0 0; max-width: 75ch; }
+.teacher summary { cursor: pointer; font-weight: 700; }
+.teacher ol { padding-left: 22px; }
+.teacher li+li { margin-top: 8px; }
+.teacher .tc-stats { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(150px,100%),1fr)); gap: 10px; }
+.teacher .tc-stats > div { border-radius: 12px; padding: 12px; background: #f3edff; }
+.teacher .tc-stats > div:first-child { background: #c4f3df; }
+.teacher .tc-stats > div:nth-child(2) { background: #ffd1e2; }
+.teacher dt { font-weight: 700; font-size: .96rem; }
+.teacher dd:first-of-type { font-size: 1.65rem; font-weight: 900; line-height: 1.25; margin: 6px 0; }
+.teacher dd:last-of-type { font-size: .88rem; }
+.teacher .tc-prompt { padding: 12px; border-left: 5px solid #ff6199; background: #fff2f7; }
+.teacher table { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.teacher caption { text-align: left; padding-bottom: 8px; font-weight: 700; }
+.teacher :is(td,th) { text-align: center; padding: 9px 4px; border-bottom: 1px solid #dad2de; font-size: .93rem; }
+.teacher th:first-child { text-align: left; width: 40%; }
+.teacher .tc-meter { display: block; margin: 4px auto 0; width: 85%; height: 6px; border-radius: 6px; background: #eee8f2; overflow: hidden; }
+.teacher .tc-meter span { display: block; height: 100%; background: #12715b; }
+@media(min-width:850px){ .teacher .tc-stats { grid-template-columns:repeat(5,minmax(0,1fr)) } }
+@media(max-width:520px) {
+  .teacher .tc-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .teacher .tc-stats > div:last-child { grid-column: 1/-1; }
+  .teacher :is(td,th) { font-size: .8rem; padding-inline: 2px; }
+  .teacher th:first-child { width: 33%; }
+}
+#classTools{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin-bottom:18px}
+#classTools button{background:var(--paper);min-height:40px;font-size:.87rem;padding:8px 13px}
+#classTools button.active,#recording{background:#ffd1e1}
+#confidence{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px;margin-bottom:12px;font-size:.85rem;font-weight:bold}
+#confidence select,#confidence button{font-size:.82rem;padding:6px 8px;min-height:38px}
+.study p{margin-bottom:12px}
+.study .row{margin-top:15px}
+#classTools .hideSmall{display:inline}
+@media(max-width:400px){#classTools button{font-size:.8rem;padding:8px}#classTools{gap:6px}}

@@ -15,7 +15,8 @@ const answers = {
   const browser = await chromium.launch({executablePath:process.env.CHROME_PATH || undefined});
   try {
     const errors=[];
-    const page=await browser.newPage({reducedMotion:'reduce',viewport:{width:390,height:844}});
+    const context=await browser.newContext({reducedMotion:'reduce',viewport:{width:390,height:844}});
+    const page=await context.newPage();
     page.on('pageerror',err=>errors.push(String(err)));
     page.setDefaultTimeout(4000);
     const click=s=>page.locator(s).click();
@@ -39,7 +40,7 @@ const answers = {
     assert.match(await page.innerText('#progress'),/^0 \/ 15/);
     await click('#browse');assert.equal(await page.locator('.deck button').count(),15);
     await click('[data-card="moon"]');await click('#share');
-    assert.match(await page.inputValue('#link'),/card=moon&mode=play&lang=tr$/);
+    assert.match(await page.inputValue('#link'),/^https:.*card=moon&mode=play&lang=tr$/);
     const [png]=await Promise.all([page.waitForEvent('download'),click('#story')]);
     const buffer=fs.readFileSync(await png.path());
     assert.equal(buffer.readUInt32BE(16),1080);assert.equal(buffer.readUInt32BE(20),1920);
@@ -126,6 +127,56 @@ const answers = {
     assert.equal(data.missions[0].note,'My note </textarea><img src=x>');
     await click('#close');await page.reload();assert.equal(await page.evaluate(()=>reviewed()),true);
     console.log('Passed: evidence unlock, Reviewer 2, rejection, text safety, notes and JSON.');
+    const other=await page.context().newPage();
+    await other.goto(url+'?lang=en&card=eyes');
+    await page.evaluate(()=>navigate('note','play'));
+    await click('[data-choice="FAIL"]');
+    await other.click('[data-choice="INCONCLUSIVE"]');
+    await other.close();
+    await page.reload();
+    assert.equal(await page.evaluate(()=>correct('eyes')&&correct('note')),true);
+    await page.evaluate(()=>navigate('judge','lab'));
+    await page.evaluate(()=>{
+      for (const el of document.querySelectorAll('fieldset'))el.querySelector('input').click();
+      document.querySelector('.lab-check').click();
+    });
+    const judge=await page.evaluate(()=>portfolioData().missions.find(m=>m.id==='judge').lab);
+    assert.equal(judge.latestCorrect,false);assert.ok(judge.lastCorrect);
+    assert.equal(await page.evaluate(()=>study.events.length),0);
+    await page.evaluate(()=>navigate('moon','play'));
+    await click('#session');await click('#toggleStudy');
+    await page.selectOption('#certainty','3');await click('[data-choice="PASS"]');
+    await click('#retry');await click('[data-choice="INCONCLUSIVE"]');
+    await click('#session');await click('#toggleStudy');
+    assert.equal(await page.evaluate(()=>study.active),false);
+    await click('#session');
+    const [studyFile]=await Promise.all([page.waitForEvent('download'),click('#saveStudy')]);
+    const raw=fs.readFileSync(await studyFile.path(),'utf8');
+    assert(!raw.includes('My note'));assert(!raw.includes('note'));
+    const session=JSON.parse(raw);
+    assert.equal(session.events.length,2);assert.equal(session.events[0].confidence,3);
+    assert.equal(session.events[1].attempt,2);assert.equal(session.events[1].confidence,null);
+    await click('#close');
+    await page.setViewportSize({width:320,height:740});
+    for(const lang of ['en','tr']){
+      await click('[data-lang='+lang+']');await click('#classroom');
+      await click('.tc-intake .tc-actions button:nth-child(2)');
+      assert.equal(await page.locator('.tc-stats dd').first().innerText(),lang==='tr'?'%0':'0%');
+      const file=(name,content)=>({name,mimeType:'application/json',buffer:Buffer.from(content)});
+      await page.locator('.teacher input[type=file]').setInputFiles([
+        file('duplicate.json',raw),file('invalid.json',raw.replace('"correct": false','"correct": true')),
+        file('bad.json','<img src=x>'),file('portfolio.json',JSON.stringify(data))
+      ]);
+      await page.waitForFunction(()=>document.querySelector('.tc-status').textContent.includes('3 '));
+      assert.match(await page.innerText('.tc-results h3'),/^1 /);
+      const [csv]=await Promise.all([page.waitForEvent('download'),click('.tc-results button')]);
+      const agg=fs.readFileSync(await csv.path(),'utf8');
+      assert.match(agg,/all,1,2,1,0,1,1,0,1,1,1,/);
+      assert.equal(await page.evaluate(()=>document.querySelector('dialog').scrollWidth<=document.querySelector('dialog').clientWidth),true);
+      await click('#close');
+    }
+    await page.reload();assert.equal(await page.evaluate(()=>study.events.length),0);
+    console.log('Passed: two tabs, mixed lab outcomes, opt-in recording, privacy, class CSV and invalid files.');
     await click('#move');await page.reload();assert.equal(await page.locator('.picture .go').count(),0);
     assert.deepEqual(errors,[]);
     console.log('Passed: bilingual cards × 4 widths, migration, progress, PNG, motion, keyboard, reset.');

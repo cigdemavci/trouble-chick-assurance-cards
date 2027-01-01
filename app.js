@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = '4.0.0';
+const VERSION = '5.0.0';
 const $ = id => document.getElementById(id);
 const escapeHTML = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const num = n => String(n).padStart(2,'0');
@@ -37,6 +37,24 @@ function save(key,data){
   try{localStorage.setItem(key,JSON.stringify(data))}catch{memoryOnly=true}
   warn();
 }
+// Reload before a targeted write so a stale tab keeps other missions intact.
+function refreshProgress(){
+  if(memoryOnly)return;
+  const latest=read('tc.progress.v2');
+  if(!memoryOnly)progress=latest;
+}
+function refreshTicks(){
+  if(memoryOnly)return;
+  const latest=read('chick');
+  if(!memoryOnly)ticks=latest;
+}
+window.addEventListener('storage',e=>{
+  if(!e.key||e.key==='tc.progress.v2'){refreshProgress();drawProgress()}
+  if(!e.key||e.key==='chick'){
+    refreshTicks();
+    document.querySelectorAll('[data-tick]').forEach(el=>el.checked=!!ticks[el.dataset.tick]);
+  }
+});
 function warn(){
   $('warning').textContent=memoryOnly?t('Storage is unavailable. Keep this tab open to retain new progress.','Tarayıcı kaydı kullanılamıyor. Yeni ilerlemeni korumak için bu sekmeyi açık tut.'):'';
 }
@@ -87,12 +105,13 @@ function render(){
   $('navigation').setAttribute('aria-label',t('Mission navigation','Görevlerde gezin'));
   $('navigation').innerHTML=action('prev','back',t('Previous','Önceki'))+'<div id="progress" aria-live="polite"></div>'+
     `<button id="next" class="dark" aria-label="${t('Next mission','Sonraki görev')}"><span class="hideSmall">${t('Next mission','Sonraki görev')}</span> ${icon('arrow')}</button>`;
-  drawProgress();warn();motion();
+  drawProgress();warn();motion();classTools();
   if(mode==='play') quiz();
   if(mode==='learn') learn();
   if(mode==='lab'){
     const key=id;
     mountLab($('activity'),key,lang,attempt=>{
+      refreshProgress();
       const prev=progress[key]||{};
       progress[key]={...prev,lab:attempt,labAttempts:(Number(prev.labAttempts)||0)+1,
         labPass:attempt.ok?attempt:(prev.labPass||null)};
@@ -123,11 +142,14 @@ function quiz(){
   <div class="verdicts">${choices.map((v,i)=>`<button data-choice="${v}" class="${v.toLowerCase()}" aria-pressed="false">${icon(['check','x','ask'][i])} ${v}</button>`).join('')}</div>
   <p class="hint" id="hint">${t('Choose PASS if supported, FAIL if contradicted, or INCONCLUSIVE if evidence is missing.','PASS destekliyor, FAIL çürütüyor, INCONCLUSIVE karar vermek için kanıt yetersiz.')}</p>
   <div id="result" role="status"></div>`;
+  prepareStudyQuestion();
   if(lastChoice) feedback(lastChoice);
 }
 function decide(choice){
   if(!choices.includes(choice)||lastChoice||mode!=='play')return;
   const ok=choice===CASES[id].answer;
+  recordDecision(choice,ok);
+  refreshProgress();
   const record=progress[id]||{};
   progress[id]={...record,solved:correct(id)||ok, first:record.first||choice,attempts:(Number(record.attempts)||0)+1};
   save('tc.progress.v2',progress);lastChoice=choice;
@@ -139,7 +161,7 @@ function feedback(choice){
   const ok=choice===CASES[id].answer;
   for(const b of document.querySelectorAll('[data-choice]')){
     b.setAttribute('aria-pressed',b.dataset.choice===choice);
-    b.setAttribute('aria-disabled','true');
+    b.setAttribute('aria-disabled','true');b.disabled=true;
   }
   const quip=ok?(choice==='INCONCLUSIVE'?t('Fine. I’ll get the missing log.','Peki, eksik kaydı getiriyorum.'):choice==='FAIL'?t('Who gave you my logs?','Kayıtlarımı sana kim verdi?'):t('See? I even brought proof.','Bak, kanıtımı da getirdim.')):t('My sunglasses fooled you.','Gözlüklerime kandın.');
   $('comment').innerHTML=`<p class="reaction">${quip}</p>`;
@@ -180,8 +202,13 @@ function download(blob,filename){
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 }
 function share(){
+  const url=new URL(cardURL());
+  if(url.protocol==='file:'){
+    const remote=new URL('https://cigdemavci.github.io/trouble-chick-assurance-cards/');
+    remote.search=url.search;url.href=remote.href;
+  }
   modal(t('Share mission','Görevi paylaş'),`<p>${t('Send this challenge without the answer or your progress.','Cevabı ve ilerlemeni paylaşmadan vakayı gönder.')}</p>
-    <input id="link" aria-label="URL" readonly style="width:100%;padding:12px;margin-bottom:14px" value="${escapeHTML(cardURL())}">
+    <input id="link" aria-label="URL" readonly style="width:100%;padding:12px;margin-bottom:14px" value="${escapeHTML(url.href)}">
     <div class="row"><button class="gold" id="copy">${t('Copy link','Bağlantıyı kopyala')}</button>
     <button id="story">${t('Save story image','Hikâye görselini indir')} · PNG</button></div><p id="shareStatus" role="status"></p>`);
 }
@@ -213,13 +240,20 @@ async function story(){
   const y=block('“'+claim+'”',1040,52);
   block(log,y+42,40,'normal');
   block('PASS    /    FAIL    /    INCONCLUSIVE',1695,44);
-  block('cigdemavci.github.io/trouble-chick-assurance-cards/',1785,32,'normal');
+  block('cigdemavci.github.io/trouble-chick-assurance-cards/?card='+id+'&lang='+lang,1785,25,'normal');
   const blob=await new Promise(resolve=>canvas.toBlob(resolve));
   if(!blob)throw new Error('PNG');
   download(blob,'Trouble-Chick-'+id+'-'+lang+'.png');
 }
+$('modal').addEventListener('close',()=>{
+  // Remove imported class data and references as soon as the view is dismissed.
+  if(!$('modal').open){
+    $('modalBody').replaceChildren();
+    $('modalBody').oninput=null;
+  }
+});
 const commands={
-  browse,share,portfolio,challenge:portfolio,openLab:()=>navigate(id,"lab"),openCollection:portfolio,close:()=>$('modal').close(),
+  browse,share,portfolio,session,classroom,recording:session,challenge:portfolio,openLab:()=>navigate(id,"lab"),openCollection:portfolio,close:()=>$('modal').close(),
   prev:()=>go(-1),next:()=>go(1),retry:()=>navigate(id),
   continue:()=>{
     if(done()===15)return browse();
@@ -232,10 +266,10 @@ const commands={
     catch{$('link').select();$('shareStatus').textContent=t('Copy the selected URL.','Seçili bağlantıyı kopyala.')}
   },
   story:async()=>{try{await story()}catch{$('shareStatus').textContent=t('Image export failed. Copy the link instead.','Görsel oluşturulamadı. Bağlantıyı kopyalayabilirsin.')}},
-  reset:()=>modal(t('Reset progress?','İlerleme sıfırlansın mı?'),`<p>${t('This permanently clears all your mission results and practice ticks, including portfolio notes and review results.','Bu tarayıcıdaki görev sonuçları, uygulama işaretleri, portföy notları ve hakem değerlendirmeleri kalıcı olarak silinecek.')}</p>
+  reset:()=>modal(t('Reset progress?','İlerleme sıfırlansın mı?'),`<p>${t('This permanently clears all your mission results and practice ticks, including portfolio notes, review results and this study session.','Bu tarayıcıdaki görev sonuçları, uygulama işaretleri, portföy notları, hakem değerlendirmeleri ve bu çalışma oturumu kalıcı olarak silinecek.')}</p>
     <div class="row"><button id="cancel">${t('Cancel','Vazgeç')}</button><button id="confirmReset" class="fail">${t('Clear data','Verileri sil')}</button></div>`),
   cancel:()=>$('modal').close(),
-  confirmReset:()=>{progress={};ticks={};save('tc.progress.v2',progress);save('chick',ticks);$('modal').close();navigate('gates','play')}
+  confirmReset:()=>{clearSession();progress={};ticks={};save('tc.progress.v2',progress);save('chick',ticks);$('modal').close();navigate('gates','play')}
 };
 document.addEventListener('click',event=>{
   const b=event.target.closest('button');
@@ -248,7 +282,7 @@ document.addEventListener('click',event=>{
   else if(Object.hasOwn(commands,b.id))commands[b.id]();
 });
 document.addEventListener('change',e=>{
-  if(e.target.dataset.tick){ticks[e.target.dataset.tick]=e.target.checked;save('chick',ticks)}
+  if(e.target.dataset.tick){refreshTicks();ticks[e.target.dataset.tick]=e.target.checked;save('chick',ticks)}
 });
 document.addEventListener('keydown',e=>{
   if($('modal').open||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,select,textarea,[contenteditable],.lab'))return;

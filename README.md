@@ -6,6 +6,7 @@ Trust me. Actually, don’t. Trouble Chick makes a claim about software or AI. Y
 
 ## Versions
 
+- [v5.0.0](https://github.com/cigdemavci/trouble-chick-assurance-cards/tree/release/v5.0.0) adds optional, local study sessions and an instructor panel with a 15-minute activity, JSON import and class CSV export. It also refreshes progress across tabs and distinguishes the latest lab outcome from previous successes.
 - [v4.0.0](https://github.com/cigdemavci/trouble-chick-assurance-cards/tree/release/v4.0.0) adds a local **Portfolio**. Collect one correct verdict of each type and finish a lab to unlock Reviewer 2. Defend your evidence in four rounds. Your JSON export includes notes and is for personal use.
 - [v3.0.0](https://github.com/cigdemavci/trouble-chick-assurance-cards/tree/release/v3.0.0) adds [15 labs](https://cigdemavci.github.io/trouble-chick-assurance-cards/?card=moon&mode=lab&lang=en) with a separate progress counter. Test boundary conditions, simulate an interrupted command, change independent trial probabilities and connect evidence to claims. Each exercise uses local synthetic fixtures. Simulated times and mock signature checks are teaching examples.
 - [v2.0.0](https://github.com/cigdemavci/trouble-chick-assurance-cards/tree/release/v2.0.0) adds Quick play, bilingual Learn cards, a daily challenge, swipe navigation, share links and a 1080 × 1920 story image.
@@ -19,6 +20,15 @@ Open `index.html` with its companion files in the same folder, or serve the fold
 - Pick a mission from the grid, swipe a card or use the arrow keys. The star opens the daily case. Share the question without your verdict via the share button. For shareable URLs use the hosted app.
 - Progress and motion preferences stay in this browser when storage is available. Use the same browser to resume. The app respects reduced motion. Reset asks for confirmation.
 - [Example spacecraft challenge](https://cigdemavci.github.io/trouble-chick-assurance-cards/?card=moon&mode=play&lang=tr)
+
+## Classroom use
+
+1. Open a [launch case](https://cigdemavci.github.io/trouble-chick-assurance-cards/?card=moon&mode=play&lang=en). Below the mission arrows, open **Study session** and start recording if you want to participate. In Quick play, optionally choose confidence before each verdict.
+2. Stop recording and download the final study JSON before leaving or reloading the page. A recording is kept in memory only. Sharing is manual. Do not submit the personal portfolio file.
+3. Open **Instructor**. Review the activity guide, import one final JSON per session or explicitly add the local session. The panel reports first-verdict accuracy, mistaken PASS decisions, missing evidence recognition, high-confidence errors and median elapsed time. Download aggregate CSV before closing the panel.
+4. Use this for discussion. Session files are editable and the records are descriptive. They do not establish individual competence or measure AI trust directly. Obtain appropriate consent before collecting records. File names and response patterns can identify a participant.
+
+The format `tc-study-1` includes only mission ID, decision, correctness, optional confidence (1–3), elapsed milliseconds since the question was displayed and within-mission attempt number. Interruptions may affect time. The importer validates consistency with the answer key. Exact duplicates count once. Different exports from the same session cannot be linked. The limits are 1,000 answers per session, 256 KiB per file and 200 sessions per panel. Closing the panel discards the imported set.
 
 ## Testing
 

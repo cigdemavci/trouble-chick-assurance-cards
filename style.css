@@ -148,8 +148,6 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media print{header,#intro,#navigation,#footer,.tabs,.posterTop button,button,#toast{display:none}body{background:white}#mission{display:block;box-shadow:none}.picture{width:180px}.poster{border:0;min-height:0}}
 @media(max-width:380px){
-  .mast .brand{font-size:0;gap:0}
-  .mast .brand img{width:37px;height:37px}
   .poster h1{font-size:22px}
 }
 @media(max-width:760px){
@@ -158,4 +156,5 @@ body:has(dialog[open]){overflow:hidden}
   #intro{margin:12px 0}
 }
 #mission :where(.learn,.evidence,.claim){overflow-wrap:anywhere}
-[aria-disabled="true"]{cursor:default}
+.verdicts button:disabled{opacity:1;box-shadow:none;cursor:default}
+.verdicts button[aria-pressed=false]:disabled{opacity:.65}

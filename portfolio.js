@@ -24,12 +24,13 @@ function portfolioData(){
       return {id:k,title:cardText(k)[0],case: r.first?{
         claim,log,first:r.first,attempts:r.attempts,solved:correct(k),
         verdict:correct(k)?CASES[k].answer:null,explanation:correct(k)?why:null
-      }:null, lab:r.lab?{attempts:r.labAttempts,latest:r.lab[lang],lastCorrect:r.labPass?.[lang]??null}:null,
+      }:null, lab:r.lab?{attempts:r.labAttempts,latestCorrect:r.lab.ok===true,latest:r.lab[lang],lastCorrect:r.labPass?.[lang]??null}:null,
       note:r.note||''};
     })
   };
 }
 function portfolio(){
+  refreshProgress();
   const data=portfolioData();
   const chips=collection().map(([has,label])=>`<span class="chip ${has?'earned':''}">${has?'★':'☆'} ${label}</span>`).join('');
   const missing=reviewKeys.filter(a=>!collected(a).length);
@@ -38,10 +39,10 @@ function portfolio(){
   const entries=data.missions.map(m=>`<details class="record"><summary>${num(ids.indexOf(m.id)+1)} · ${m.title}
     <small>${m.case?.solved?m.case.verdict:''} ${m.lab?.lastCorrect?t('Lab ✓','Deney ✓'):''}</small></summary>
     ${m.case?`<p><b>${escapeHTML(m.case.claim)}</b></p><pre>${escapeHTML(m.case.log)}</pre>
-        <p>${t('First verdict','İlk karar')} · ${escapeHTML(m.case.first)}　${t('Attempts','Deneme')} · ${m.case.attempts}</p>
+        <p>${t('First verdict','İlk karar')} · ${escapeHTML(m.case.first)}　${t('Attempts','Deneme')} · ${Number(m.case.attempts)}</p>
         <p>${m.case.solved?escapeHTML(m.case.explanation):t('Case open. Give it another try.','Vaka açık. Bir daha dene.')}</p>`:''}
-    ${m.lab?`<p><b>${t('Latest lab result','Son deney sonucu')} · ${m.lab.attempts}</b><br>${escapeHTML(m.lab.latest)}</p>
-       ${m.lab.lastCorrect&&m.lab.lastCorrect!==m.lab.latest?`<p>✓ ${escapeHTML(m.lab.lastCorrect)}</p>`:''}`:''}
+    ${m.lab?`<p><b>${t('Latest lab result','Son deney sonucu')} · ${Number(m.lab.attempts)} · ${m.lab.latestCorrect?t('Correct','Doğru'):t('Incorrect','Hatalı')}</b><br>${escapeHTML(m.lab.latest)}</p>
+       ${m.lab.lastCorrect&&!m.lab.latestCorrect?`<p>✓ ${t('Previous success','Önceki başarı')} · ${escapeHTML(m.lab.lastCorrect)}</p>`:''}`:''}
     <label>${t('Personal note · included in portfolio export','Kişisel not · portföy çıktısına eklenir')}
       <textarea maxlength="450" rows="2" data-note="${m.id}">${escapeHTML(m.note)}</textarea></label>
     <button data-card="${m.id}" data-open="${m.case&&!m.case.solved?'play':'lab'}">${t('Revisit','Tekrar aç')} ${icon('arrow')}</button>
@@ -63,6 +64,8 @@ function portfolio(){
   $('modalBody').oninput=e=>{
     const key=e.target.dataset.note;
     if(!ids.includes(key))return;
+    refreshProgress();
+    if(!progress[key])return;
     progress[key].note=e.target.value.slice(0,450);save('tc.progress.v2',progress);
   };
   $('exportPortfolio').onclick=()=>download(new Blob([JSON.stringify(portfolioData(),null,2)],{type:'application/json'}),'trouble-chick-portfolio-'+lang+'.json');
@@ -101,6 +104,8 @@ function startReview(){
   let round=0,errors=0;
   function show(){
     if(round===questions.length){
+      refreshProgress();
+      if(!canReview())return portfolio();
       progress.review={passed:true,cases:[pass,fail,gap],lab,errors};save('tc.progress.v2',progress);
       modal(t('Defence accepted','Savunma kabul edildi'),`<div class="portfolio"><div class="boss">
       <h3>★ ${t('Reviewer 2 survived','Hakem 2’yi atlattın')}</h3>

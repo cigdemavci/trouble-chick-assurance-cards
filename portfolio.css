@@ -14,5 +14,13 @@
 .roundOptions{display:grid;gap:10px;margin:14px 0}
 .roundOptions button{white-space:pre-wrap;justify-content:flex-start;text-align:left;line-height:1.45}
 .roundOptions button.pass{opacity:1}
-@media(max-width:415px){.mast .brand{font-size:0;gap:0}.mast .brand img{width:40px;height:40px}}
+@media(max-width:455px){
+  .mast .brand{font-size:16px;line-height:1;gap:6px;max-width:108px;white-space:normal}
+  .mast .brand img{width:38px;height:38px}
+}
+@media(max-width:338px){
+  .mast .brand{font-size:14px;gap:3px;max-width:90px}
+  .mast .brand img{width:31px;height:31px}
+  #tools button{padding:5px}
+}
 @media(min-width:761px) and (max-width:850px){.mast button span.hideSmall{display:none}}

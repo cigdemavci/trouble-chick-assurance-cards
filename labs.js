@@ -157,7 +157,7 @@ function mountLab(root, id, lang, report) {
     case 'eyes': {
       prompt('Finch wrote a discount rule. Choose a blind review by a different model family, then test its finding.',
         'İndirim kuralını Finch yazdı. Başka bir model ailesinden kör inceleme seç ve bulguyu test et.');
-      panel('Rule • 10 items or more\nFinch • items > 10','Kural • En az 10 ürün\nFinch • items > 10');
+      panel('Verified families • Finch & Finch 2 = A, Owl = B\nRule • 10 items or more\nFinch • items > 10','Doğrulanmış aileler • Finch ve Finch 2 = A, Owl = B\nKural • En az 10 ürün\nFinch • items > 10');
       const review = choices('Reviewer and context','İnceleyici ve bağlam', [
         ['Finch 2 + rule','Finch 2 + kural'],['Owl + author’s rationale','Owl + yazarın gerekçesi'],['Owl + rule only','Owl + yalnızca kural']]);
       const test = choices('Which basket loses a valid discount?','Hangi sepet indirimi haksız yere kaybeder?',['9','10','11']);
