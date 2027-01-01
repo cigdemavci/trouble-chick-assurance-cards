@@ -67,6 +67,38 @@ const answers = {
     await click('#close');assert.match(await page.innerText('#progress'),/^15 \/ 15/);
     await page.keyboard.press('ArrowRight');assert.match(page.url(),/card=gates/);
     await page.emulateMedia({reducedMotion:'no-preference'});
+    await click('#reset');await click('#confirmReset');
+    for (const width of [320,768,1280]){
+      await page.setViewportSize({width,height:850});
+      for (const lang of ['en','tr']){
+        await click('[data-lang='+lang+']');
+        for(const key of Object.keys(answers)){
+          const result=await page.evaluate(key=>{
+            navigate(key,'lab');
+            const radios={gates:[2,0,1],oracle:[0,2],lock:[1],judge:[2,1],eyes:[2,1],tool:[1],box:[3],note:[1],seal:[0,1]};
+            const all=s=>[...document.querySelectorAll('.lab '+s)];
+            for(const [i,v] of (radios[key]||[]).entries()) all('fieldset')[i].querySelectorAll('input')[v].click();
+            if(key==='mutant'||key==='dice'){
+              const input=all('input')[key==='dice'?1:0];
+              input.value=key==='dice'?5:50;input.dispatchEvent(new Event('input'));
+            }
+            if(key==='human'||key==='back') for(let j=0;j<2;j++)all('.lab-step')[0].click();
+            if(key==='moon')for(const i of [0,1,0])all('.lab-step')[i].click();
+            if(key==='tree')all('select').forEach((el,i)=>{el.value=i?0:2;el.dispatchEvent(new Event('change'))});
+            all('.lab-check')[0].click();
+            if(!all('.lab-result[data-ok="true"]').length)return 'result';
+            if(document.body.scrollWidth>innerWidth||document.getElementById('panel').scrollWidth>document.getElementById('panel').clientWidth+1)return 'width';
+            all('.lab-replay')[0].click();
+            return all('.lab-result')[0].textContent?'replay':'ok';
+          },key);
+          assert.equal(result,'ok',[key,lang,width,result].join(' '));
+        }
+      }
+    }
+    await page.reload();
+    assert.match(await page.innerText('#progress'),/^15 \/ 15/);
+    await click('[data-mode="play"]');assert.match(await page.innerText('#progress'),/^0 \/ 15/);
+    console.log('Passed: 15 independent labs, 2 languages, 3 widths, replay, separate scores.');
     await click('#move');await page.reload();assert.equal(await page.locator('.picture .go').count(),0);
     assert.deepEqual(errors,[]);
     console.log('Passed: bilingual cards × 4 widths, migration, progress, PNG, motion, keyboard, reset.');

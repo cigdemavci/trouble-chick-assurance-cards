@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = '2.0.0';
+const VERSION = '3.0.0';
 const $ = id => document.getElementById(id);
 const escapeHTML = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const num = n => String(n).padStart(2,'0');
@@ -40,7 +40,7 @@ function save(key,data){
 function warn(){
   $('warning').textContent=memoryOnly?t('Storage is unavailable. Keep this tab open to retain new progress.','Tarayıcı kaydı kullanılamıyor. Yeni ilerlemeni korumak için bu sekmeyi açık tut.'):'';
 }
-const modes=['play','learn'];
+const modes=['play','learn','lab'];
 let id=ids.includes(params.get('card'))?params.get('card'):ids.includes(prefs.last)?prefs.last:'gates';
 let mode=modes.includes(params.get('mode'))?params.get('mode'):'play';
 let lastChoice=null;
@@ -89,6 +89,17 @@ function render(){
   drawProgress();warn();motion();
   if(mode==='play') quiz();
   if(mode==='learn') learn();
+  if(mode==='lab'){
+    const key=id;
+    mountLab($('activity'),key,lang,attempt=>{
+      const prev=progress[key]||{};
+      progress[key]={...prev,lab:attempt,labAttempts:(Number(prev.labAttempts)||0)+1,
+        labPass:attempt.ok?attempt:(prev.labPass||null)};
+      save('tc.progress.v2',progress);drawProgress();
+      const result=document.querySelector('.lab-result');
+      if(result.getBoundingClientRect().bottom>innerHeight) result.scrollIntoView({block:'nearest'});
+    });
+  }
 }
 function motion(){
   const button=$('move');
@@ -99,7 +110,9 @@ function motion(){
 document.addEventListener('visibilitychange',motion);
 reduce.addEventListener('change',motion);
 function drawProgress(){
-  $('progress').innerHTML=`${done()} / 15 ${t('cases solved','vaka çözüldü')}<div id="segments" aria-hidden="true">${ids.map(k=>`<span class="${correct(k)?'done':''} ${k===id?'selected':''}"></span>`).join('')}</div>`;
+  const inLab=mode==='lab';
+  const isDone=inLab?k=>!!progress[k]?.labPass:correct;
+  $('progress').innerHTML=`${ids.filter(isDone).length} / 15 ${inLab?t('labs solved','deney tamamlandı'):t('cases solved','vaka çözüldü')}<div id="segments" aria-hidden="true">${ids.map(k=>`<span class="${isDone(k)?'done':''} ${k===id?'selected':''}"></span>`).join('')}</div>`;
 }
 function quiz(){
   const [claim,evidence]=CASES[id][lang];
@@ -132,7 +145,7 @@ function feedback(choice){
   $('hint').hidden=true;
   $('result').innerHTML=`<div class="feedback ${ok?'':'retry'}"><strong>${ok?t('Correct verdict','Doğru karar'):t('Take another look','Bir daha incele')} · ${CASES[id].answer}</strong>
     <p>${escapeHTML(CASES[id][lang][2])}</p>
-    <div class="row">${ok?action('continue','arrow',done()===15?t('All missions','Tüm görevler'):t('Next unsolved','Sıradaki açık vaka'),'dark'):action('retry','back',t('Try again','Tekrar dene'))}</div></div>`;
+    <div class="row">${ok?action('continue','arrow',done()===15?t('All missions','Tüm görevler'):t('Next unsolved','Sıradaki açık vaka'),'dark'):action('retry','back',t('Try again','Tekrar dene'))}<button data-mode="lab">${icon('lab')}${t('Try the lab','Deneye geç')}</button></div></div>`;
 }
 function learn(){
   const [, ,story,steps,proof]=cardText(id);
@@ -152,7 +165,7 @@ function modal(title,body){
 }
 function browse(){
   modal(t('Choose a mission','Görev seç'),`<div class="deck">${ids.map((k,i)=>`<button data-card="${k}" class="${k===id?'current':''}" style="background:${C[i][7]}">
-    <span class="number">${num(i+1)}${correct(k)?`<span aria-label="${t('Solved','Çözüldü')}">✓</span>`:''}</span>${art(k)}${cardText(k)[0]}</button>`).join('')}</div>`);
+    <span class="number">${num(i+1)}${(mode==='lab'?progress[k]?.labPass:correct(k))?`<span aria-label="${t('Solved','Çözüldü')}">✓</span>`:''}</span>${art(k)}${cardText(k)[0]}</button>`).join('')}</div>`);
 }
 let toastTimer;
 function toast(s){
