@@ -1,0 +1,41 @@
+.wl{transform-origin:58px 118px}.wr{transform-origin:150px 118px}.c{transform-origin:104px 190px}
+.arm{transform-origin:352px 116px}.ball{transform-origin:292px 150px}.st,.ps{transform-origin:294px 168px}.wr2{transform-origin:290px 120px}.bx{transform-origin:294px 190px}.fk{transform-origin:294px 42px}.nt{transform-origin:94px 104px}.di{transform-origin:31px 31px}.sg{transform-origin:294px 108px}.ink{transform-origin:330px 130px}.un{transform-origin:294px 116px}.fl{transform-origin:294px 146px}.mu{transform-origin:290px 110px}
+@media(prefers-reduced-motion:reduce){#move{display:none}}
+@media screen and (prefers-reduced-motion:no-preference){
+.go .c{animation:bob 1.2s infinite ease-in-out}.go .wl{animation:flap .6s infinite alternate ease-in-out}.go .wr{animation:flap .6s -.3s infinite alternate-reverse ease-in-out}
+#hero.go .c{animation:rock .5s infinite alternate ease-in-out}#hero.go .wl,#hero.go .wr{animation-duration:.16s}
+.k-gates .arm{animation-name:arm}.k-oracle .gl{animation-name:peek}.k-oracle .q{animation-name:hide}.k-oracle .no{animation-name:show}.k-oracle .ball{animation-name:wob}
+.k-lock .shk{animation-name:snap}.k-lock .wr{animation-name:reach!important;animation-duration:4s!important;animation-direction:normal!important}
+.k-mutant .c{animation:chase 4s infinite ease-in-out!important}.k-mutant .wr{animation-duration:.18s!important}
+.k-judge .st{animation-name:stamp}.k-judge .ps{animation-name:thud}.k-judge .c{animation:stampc 1.6s infinite ease-in!important}
+.k-eyes .pu{animation-name:look}.k-tool .wr2{animation-name:shift}.k-tool .face{animation-name:show}.k-tool .c{animation:back 4s infinite!important}
+.k-box .bx{animation-name:rattle}.k-box .fk{animation-name:blink}.k-box .c{animation:nope 2s infinite ease-in-out!important}.k-note .nt{animation-name:eat}.k-note .c{animation:gulp 5s infinite!important}
+.k-dice .di{animation-name:roll}.k-human .c{animation:freeze 4s infinite!important}.k-human .wl,.k-human .wr{animation:flapstop 4s infinite!important}.k-human .sg{animation-name:sign}
+.k-seal .ink{animation-name:ink}.k-seal .wr{animation:slam 2.4s infinite!important}.k-back .un{animation-name:undo}.k-back .c{animation:moonwalk 4s infinite ease-in-out!important}
+.k-moon .rk{animation-name:launch}.k-moon .fl{animation-name:flame}.k-moon .wl,.k-moon .wr{animation-duration:.2s!important}.k-tree .t2,.k-tree .t3,.k-tree .t4,.k-tree .t5{animation-name:grow2}.k-tree .t3{animation-name:grow3}.k-tree .t4{animation-name:grow4}.k-tree .t5{animation-name:grow5}.k-tree .c{animation:cheer 5s infinite!important}
+.art.go :is(.arm,.gl,.q,.no,.ball,.shk,.pu,.wr2,.face,.rk){animation-duration:4s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+.art.go :is(.st,.ps){animation-duration:1.6s;animation-iteration-count:infinite}
+.art.go :is(.nt,.t2,.t3,.t4,.t5){animation-duration:5s;animation-iteration-count:infinite}
+.art.go .di{animation-duration:2.4s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}.art.go .d1{animation-delay:-.15s}.art.go .d2{animation-delay:-.3s}
+.art.go .bx{animation-duration:2s;animation-iteration-count:infinite}.art.go .fk{animation-duration:2s;animation-iteration-count:infinite}
+.art.go .sg{animation-duration:4s;animation-iteration-count:infinite}.art.go .ink{animation-duration:2.4s;animation-iteration-count:infinite;animation-timing-function:ease-in}
+.art.go .un{animation-duration:4s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}.art.go .fl{animation-duration:.18s;animation-iteration-count:infinite;animation-direction:alternate}
+.art.go .mu{animation:scuttle 1.6s infinite ease-in-out}.art.go .m1{animation-delay:-.5s}.art.go .m2{animation-delay:-1.1s}
+.art:not(.go) *{animation:none!important}}
+@keyframes bob{50%{transform:translateY(-6px) scaleY(1.02)}}@keyframes flap{from{transform:rotate(-12deg)}to{transform:rotate(16deg)}}@keyframes rock{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@keyframes arm{0%,35%,90%,100%{transform:none}50%,75%{transform:rotate(68deg)}}
+@keyframes peek{0%,40%,85%,100%{transform:none}50%,75%{transform:translateY(24px) rotate(-3deg)}}
+@keyframes hide{0%,45%,85%,100%{opacity:1}50%,80%{opacity:0}}@keyframes show{0%,45%,85%,100%{opacity:0}50%,80%{opacity:1}}@keyframes wob{0%,40%,100%{transform:none}10%,30%{transform:rotate(-4deg)}20%{transform:rotate(4deg)}}
+@keyframes snap{0%,30%,62%,100%{transform:none}40%,54%{transform:translateY(-22px)}60%{transform:translateY(3px)}}@keyframes reach{0%,30%,62%,100%{transform:none}42%,54%{transform:rotate(48deg)}}
+@keyframes scuttle{0%,100%{transform:none}25%{transform:translate(8px,-10px) rotate(5deg)}50%{transform:translate(12px,4px)}75%{transform:translate(2px,9px) rotate(-5deg)}}@keyframes chase{0%,100%{transform:translateX(-14px)}25%{transform:translate(2px,-12px) rotate(6deg)}50%{transform:translateX(12px) rotate(9deg)}75%{transform:translate(0,-10px)}}
+@keyframes stamp{0%,20%,75%,100%{transform:none}35%{transform:translateY(-16px)}45%,55%{transform:translateY(22px)}}@keyframes thud{0%,44%,60%,100%{transform:none}48%{transform:scale(1.08,.8)}}@keyframes stampc{0%,20%,60%,100%{transform:none}35%{transform:translateY(-14px)}45%{transform:scale(1.05,.94)}}
+@keyframes look{0%,100%{transform:none}25%,40%{transform:translateX(20px)}60%,75%{transform:translate(8px,-14px)}}
+@keyframes shift{0%,40%,90%,100%{transform:none}47%{transform:rotate(-8deg)}54%{transform:rotate(9deg) scale(1.08)}61%{transform:rotate(-8deg) scale(1.08)}68%{transform:rotate(9deg) scale(1.08)}78%{transform:scale(1.08)}}@keyframes back{0%,45%,90%,100%{transform:none}55%,80%{transform:translateX(-10px) rotate(-7deg)}}
+@keyframes rattle{0%,40%,100%{transform:none}8%,24%{transform:rotate(-4deg)}16%,32%{transform:rotate(4deg) translateY(-4px)}}@keyframes blink{0%,45%,100%{transform:none}60%,80%{transform:scale(1.25)}}@keyframes nope{0%,40%,100%{transform:none}55%,80%{transform:translateX(-7px)}67%,92%{transform:translateX(7px)}}
+@keyframes eat{0%,30%,92%,100%{transform:none;opacity:1}38%{transform:scale(1.04)}55%{transform:scale(0);opacity:1}56%,84%{transform:scale(0);opacity:0}85%{transform:scale(.6);opacity:0}}@keyframes gulp{0%,50%,72%,100%{transform:none}56%,66%{transform:scale(1.08,1.02)}61%{transform:scale(.98,1.05)}}
+@keyframes roll{0%,45%,100%{transform:none}20%{transform:translateY(-24px) rotate(190deg)}40%{transform:rotate(360deg)}41%{transform:none}}
+@keyframes freeze{0%,50%{transform:none}6%,18%,30%,42%{transform:translate(7px,-10px) rotate(6deg)}12%,24%,36%{transform:translate(-7px,-4px) rotate(-6deg)}50%,100%{transform:none}}@keyframes flapstop{0%,12%,24%,36%,50%,100%{transform:none}6%,18%,30%,42%{transform:rotate(-26deg)}}@keyframes sign{0%,45%,90%,100%{transform:none}52%,80%{transform:scale(1.1)}}
+@keyframes ink{0%,20%,60%,100%{transform:none}40%{transform:translate(8px,-44px) rotate(18deg)}50%{transform:scale(1.12,.86)}}@keyframes slam{0%,20%,60%,100%{transform:none}40%{transform:rotate(-24deg)}50%{transform:rotate(38deg)}}
+@keyframes undo{0%,25%{transform:none}75%,100%{transform:rotate(-360deg)}}@keyframes moonwalk{0%,15%,100%{transform:translateX(14px)}50%{transform:translateX(-10px) rotate(-4deg)}75%{transform:translateX(-10px)}}
+@keyframes launch{0%,30%,100%{transform:none}8%,16%,24%{transform:translateX(3px)}12%,20%,28%{transform:translateX(-3px)}58%{transform:translateY(-230px);animation-timing-function:step-end}60%{transform:translateY(-230px)}98%{transform:none}}@keyframes flame{from{transform:scaleY(.75)}to{transform:scaleY(1.25)}}
+@keyframes grow2{0%,8%{opacity:0}14%,100%{opacity:1}}@keyframes grow3{0%,20%{opacity:0}26%,100%{opacity:1}}@keyframes grow4{0%,34%{opacity:0}40%,100%{opacity:1}}@keyframes grow5{0%,48%{opacity:0}54%,100%{opacity:1}}@keyframes cheer{0%,54%,96%,100%{transform:none}60%,72%,84%{transform:translateY(-14px)}66%,78%,90%{transform:none}}

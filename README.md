@@ -1,11 +1,26 @@
-# Trouble Chick assurance cards
+# Trouble Chick · Belalı Civciv
 
-**[Open the live demo](https://cigdemavci.github.io/trouble-chick-assurance-cards/)**
+[Play in English](https://cigdemavci.github.io/trouble-chick-assurance-cards/?lang=en) · [Türkçe oyna](https://cigdemavci.github.io/trouble-chick-assurance-cards/?lang=tr) · [Printable v1 deck in English](Trouble_Chick_Cards.pdf)
 
-Fifteen illustrated study cards in English about software and AI assurance, starring Trouble Chick (Belalı Civciv). Key words have Turkish meanings.
+Trust me. Actually, don’t. Trouble Chick makes a claim about software or AI. You review the evidence in 15 illustrated missions.
 
-- `index.html`: interactive cards. Open it in a browser. Ticks are saved only in that browser.
-- `Trouble_Chick_Cards.pdf`: print version, A4, four cards per page.
+## Versions
+
+- [v2.0.0](https://github.com/cigdemavci/trouble-chick-assurance-cards/tree/release/v2.0.0) adds Quick play, bilingual Learn cards, a daily challenge, swipe navigation, share links and a 1080 × 1920 story image.
+
+## Quick start
+
+Open `index.html` with its companion files in the same folder, or serve the folder with `python3 -m http.server 8000`. The app runs entirely in the browser. No account, remote fonts, analytics or server-side storage. Links to other resources open only when selected.
+
+- Choose **PASS** if the evidence supports this specific claim, **FAIL** if it contradicts it, or **INCONCLUSIVE** when the record is insufficient. Each correct decision counts once, including a justified inconclusive verdict. Retrying a case is allowed.
+- **Learn** contains the original adventures, practice steps, evidence criteria, glossary and references. Existing practice ticks remain personal notes. They never count as verified work.
+- Pick a mission from the grid, swipe a card or use the arrow keys. The star opens the daily case. Share the question without your verdict via the share button. For shareable URLs use the hosted app.
+- Progress and motion preferences stay in this browser when storage is available. Use the same browser to resume. The app respects reduced motion. Reset asks for confirmation.
+- [Example spacecraft challenge](https://cigdemavci.github.io/trouble-chick-assurance-cards/?card=moon&mode=play&lang=tr)
+
+## Testing
+
+Run `npm install --no-save playwright`, then `npx playwright install chromium` and `node tests/smoke.cjs`. You can set `CHROME_PATH` to an installed Chromium executable. The application itself requires no build or dependencies.
 
 ## Cards and wiki pages
 
