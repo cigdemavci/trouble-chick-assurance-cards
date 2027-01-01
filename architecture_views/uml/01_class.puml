@@ -1,0 +1,34 @@
+@startuml
+title trouble-chick-assurance-cards - candidate logical view
+class CardSelection {
++String scope
++String revision
+}
+class AssuranceCard {
++String identity
+}
+class BrowserView {
++submit(input)
+}
+class ContentGuard {
++validate(input)
+}
+class CardPresenter {
++presentCard(input)
+}
+class CardExplanation {
++String status
++String rationale
+}
+class SessionState {
++String sourceRef
++String runRef
+}
+BrowserView ..> CardSelection : accepts
+BrowserView --> ContentGuard : checks
+BrowserView --> CardPresenter : invokes after admission
+CardPresenter ..> AssuranceCard : operates on
+CardPresenter ..> CardExplanation : produces
+CardExplanation --> SessionState : references
+ContentGuard ..> SessionState : rejection evidence
+@enduml

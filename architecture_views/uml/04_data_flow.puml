@@ -1,0 +1,18 @@
+@startuml
+title trouble-chick-assurance-cards - candidate logical view
+left to right direction
+rectangle "Reviewer" as U
+rectangle "Local browser process" {
+  usecase "1. Validate and normalize" as P1
+  usecase "2. presentCard" as P2
+  usecase "3. Compose result" as P3
+  database "SessionState (logical)" as D
+}
+U --> P1 : CardSelection
+P1 --> P2 : admitted CardSelection
+P1 --> P3 : invalid or missing evidence
+P2 --> P3 : AssuranceCard state
+P2 --> D : decision inputs and version
+P3 --> D : outcome and rationale
+P3 --> U : CardExplanation or error
+@enduml

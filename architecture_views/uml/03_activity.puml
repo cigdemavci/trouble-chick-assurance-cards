@@ -1,0 +1,23 @@
+@startuml
+title trouble-chick-assurance-cards - candidate logical view
+start
+:Receive CardSelection;
+:ContentGuard validates requirements;
+if (Admissible and sufficient?) then (yes)
+  :presentCard;
+  if (Output satisfies constraints?) then (yes)
+    :Run offline without accounts or unintended data transmission;
+    if (External action approved or read-only?) then (yes)
+      :Return result;
+    else (no)
+      :Block action;
+    endif
+  else (no or unknown)
+    :Reject or request evidence;
+  endif
+else (no or unknown)
+  :Reject or request evidence;
+endif
+:Record reason in SessionState;
+stop
+@enduml

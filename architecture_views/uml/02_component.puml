@@ -1,0 +1,25 @@
+@startuml
+title trouble-chick-assurance-cards - candidate logical view
+actor "Reviewer" as U
+package "Local browser process" {
+component "BrowserView" as A
+component "ContentGuard" as G
+component "CardPresenter" as E
+component "case deck schema and mission state reducer" as M
+component "locale adapter over stable card IDs" as X
+component "CardExplanation" as O
+component "offline assets and browser-local state boundary" as T
+component "SessionState" as R
+}
+U --> A
+A --> G
+G --> E : admitted
+G --> O : reject or unknown
+E --> M
+E --> X
+M --> O
+X --> O
+O --> T
+T --> R
+O --> U
+@enduml
