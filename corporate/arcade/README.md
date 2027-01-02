@@ -14,3 +14,6 @@ Extra tests: all six cat coordinates and issue routes, hidden evidence cannot be
 
 ## Görev 1
 **Toplantılara yakalanmadan denetim belgelerini topla:** Operasyon katındaki 6 sarı denetim belgesini topla ve çıkışa ulaş. Fikriye ve Finans Botu ile karşılaşma itibar hakkı tüketir. Kedilerden alınan isteğe bağlı bulgular bonus XP sağlar.
+
+## v2.6
+Erik patrols connected corridors independently and never consumes a life on contact. Proximity reveals his budget clue; the evidence location remains fixed. Finans AI Agentı uses a robot emoji and retains the former bot's movement and meeting hazard. Other cats stay at their assigned locations.
