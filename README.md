@@ -4,6 +4,12 @@
 
 Trust me. Actually, don’t. Trouble Chick makes a claim about software or AI. You review the evidence in 15 illustrated missions.
 
+## Office Dash arcade
+
+[Play Trouble Chick: Office Dash](https://cigdemavci.github.io/trouble-chick-assurance-cards/corporate/arcade/) · [Controls and tests](corporate/arcade/README.md)
+
+Move through three original office mazes, collect evidence, avoid roaming staff and earn promotions.
+
 ## Corporate mobile game
 
 [Play Trouble Chick: Corporate Chaos (Türkçe)](https://cigdemavci.github.io/trouble-chick-assurance-cards/corporate/) · [Game rules and test notes](corporate/README.md)
