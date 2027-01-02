@@ -17,3 +17,6 @@ Extra tests: all six cat coordinates and issue routes, hidden evidence cannot be
 
 ## v2.6
 Erik patrols connected corridors independently and never consumes a life on contact. Proximity reveals his budget clue; the evidence location remains fixed. Finans AI Agentı uses a robot emoji and retains the former bot's movement and meeting hazard. Other cats stay at their assigned locations.
+
+## v2.8 — AI evidence race
+A designated AI agent on every floor searches for the nearest unclaimed ordinary evidence using maze pathfinding. Civciv and AI compete for first discovery; player discoveries take priority on the same tick. A first player discovery grants 100 XP; AI-first files turn purple, remain collectible and grant 40 XP for independent verification. All ordinary evidence still required for the exit; cats' hidden findings are outside the race. More first discoveries wins an optional floor challenge, a tie is a draw. Race results persist until campaign end. Independent audit pauses AI movement/discovery. Game over and career progression still depend on survival and completing evidence, not race outcome. Maximum score remains 3750 XP.
