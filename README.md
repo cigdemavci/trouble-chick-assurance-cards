@@ -4,6 +4,12 @@
 
 Trust me. Actually, don’t. Trouble Chick makes a claim about software or AI. You review the evidence in 15 illustrated missions.
 
+## Corporate mobile game
+
+[Play Trouble Chick: Corporate Chaos (Türkçe)](https://cigdemavci.github.io/trouble-chick-assurance-cards/corporate/) · [Game rules and test notes](corporate/README.md)
+
+A standalone mobile-first management simulation: inspect evidence, balance four corporate resources and decide whether to approve, investigate or stop ten fictional incidents.
+
 ## Versions
 
 - [v5.0.0](https://github.com/cigdemavci/trouble-chick-assurance-cards/tree/release/v5.0.0) adds optional, local study sessions and an instructor panel with a 15-minute activity, JSON import and class CSV export. It also refreshes progress across tabs and distinguishes the latest lab outcome from previous successes.
