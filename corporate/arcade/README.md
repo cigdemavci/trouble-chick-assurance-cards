@@ -1,0 +1,7 @@
+# Trouble Chick: Office Dash
+
+[Play on mobile](https://cigdemavci.github.io/trouble-chick-assurance-cards/corporate/arcade/). An original action maze game: explore fictional office floors, collect audit evidence, avoid unwanted meetings, unlock the exit and earn promotions. The previous card-based corporate career mode remains at `../`.
+
+Three distinct interconnected office floorplans, 21 evidence files, five recurring characters, three reputation lives, 100 XP per document and 250 XP per floor; a promotion restores one reputation life (up to three). An independent-audit ability temporarily pauses staff and protects against encounters for 10 simulation ticks (1.6 s), with a 28-tick cooldown. Player movement at 160 ms per step; staff uses original pathfinding and patrol rules. Swipe, touch controls, arrow keys or WASD; space activates audit, Escape pauses. Local high score; no account. The character icon is reused from the existing Trouble Chick project.
+
+Tests: `node corporate/arcade/test.cjs`. Covers all walkable map cells and reachable goals, movement, freeze/cooldown, pause, collisions, invulnerability, losing, evidence collection and stage completion (isolated navigation without staff), score, locked exit and a full deterministic winning playthrough with live staff. Full browser visual, physical mobile controls, offline installation, balance and live hosting require validation. The PWA manifest and cache are implemented.
