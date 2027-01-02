@@ -11,3 +11,6 @@ Tests: `node corporate/arcade/test.cjs`. Covers all walkable map cells and reach
 Six helpers: Erik (duplicate expenditure), Fındık (missing approval), Batman (access anomaly), Ponpon (missing test evidence), Viva (workload imbalance), Kraliçe (conflict of interest). Approach within one grid space to reveal an optional hidden issue. Teal routes indicate the closest revealed issue; teal markers mark all outstanding issues. Reach a marker to collect evidence (+150 XP per unique issue). Completing the floor without optional issues remains possible; discoveries persist in a run's cat audit log after promotions. The maximum campaign score is now 3750 XP. Previous local high scores are retained. Erik is now a helpful cat instead of opposing staff; Finans Botu takes the previous patrol position.
 
 Extra tests: all six cat coordinates and issue routes, hidden evidence cannot be scored before discovery, unique collection, findings retained across levels, and full 3750 XP route with staff isolated. Existing active-enemy winning route still passes.
+
+## Görev 1
+**Toplantılara yakalanmadan denetim belgelerini topla:** Operasyon katındaki 6 sarı denetim belgesini topla ve çıkışa ulaş. Fikriye ve Finans Botu ile karşılaşma itibar hakkı tüketir. Kedilerden alınan isteğe bağlı bulgular bonus XP sağlar.
