@@ -23,3 +23,6 @@ A designated AI agent on every floor searches for the nearest unclaimed ordinary
 
 ## v2.9 — Fındık distraction
 On floor 1 Fındık autonomously approaches Fikriye and occasionally roams between waypoints. When adjacent, the cat distracts Fikriye for 18 ticks (2.88 seconds), preventing movement and reputation damage on contact. The distraction has a 48-tick cooldown; Fındık remains useful after his hidden issue is collected. The AI competitor continues to search for documents. A countdown and speech icon indicate the distraction. Tests cover autonomous interception, safe status and cooldown; the previous game and AI challenge tests still run.
+
+## v3.1 — English / Turkish
+[English play](https://cigdemavci.github.io/trouble-chick-assurance-cards/corporate/arcade/play.html?lang=en&v=3.1) · [Türkçe oyna](https://cigdemavci.github.io/trouble-chick-assurance-cards/corporate/arcade/play.html?v=3.1). Language links change locale and start a fresh run, using the same engine and local high score. English localization includes interface, mission briefings, NPC and cat issues/dialogue, AI race, game feedback and instructions. Names remain unchanged. `i18n.js` is shared; no gameplay rules change. Static text and engine localization checks included in test.cjs.
