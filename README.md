@@ -10,7 +10,7 @@ Trust me. Actually, don’t. Trouble Chick makes a claim about software or AI. Y
 
 Move through three original office mazes, collect evidence, avoid roaming staff and earn promotions.
 
-## Corporate mobile game
+## Corporate Lies — Find the Lie\n\n[Play in English](https://cigdemavci.github.io/trouble-chick-assurance-cards/corporate-lies/?lang=en) · [Türkçe oyna](https://cigdemavci.github.io/trouble-chick-assurance-cards/corporate-lies/?lang=tr) · [Game notes](corporate-lies/README.md)\n\nA bilingual satirical audit game with ten fictional corporate cases. Identify the strongest objective evidence, open simulated NCRs and become Management's Worst Nightmare.\n\n## Corporate mobile game
 
 [Play Trouble Chick: Corporate Chaos (Türkçe)](https://cigdemavci.github.io/trouble-chick-assurance-cards/corporate/) · [Game rules and test notes](corporate/README.md)
 
